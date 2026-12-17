@@ -25,6 +25,11 @@ spring:
           time_zone: UTC
     open-in-view: false
 
+  sql:
+    init:
+      mode: always
+      continue-on-error: true
+
   jackson:
     time-zone: UTC
     default-property-inclusion: non_null
