@@ -1,6 +1,7 @@
 package in.ignishers.eduportal.dto.attendance;
 
 import in.ignishers.eduportal.enums.ClassStatus;
+import in.ignishers.eduportal.enums.SessionType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -22,5 +23,6 @@ public record ClassSessionResponse(
         LocalTime endTime,
         String room,
         ClassStatus status,
+        SessionType sessionType,
         LocalDateTime createdAt
 ) {}

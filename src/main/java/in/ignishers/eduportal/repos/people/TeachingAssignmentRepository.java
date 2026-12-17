@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TeachingAssignmentRepository extends JpaRepository<TeachingAssignment, Long> {
@@ -16,6 +17,9 @@ public interface TeachingAssignmentRepository extends JpaRepository<TeachingAssi
     List<TeachingAssignment> findAllBySectionId(Long sectionId);
 
     List<TeachingAssignment> findAllByAcademicSessionId(Long sessionId);
+
+    Optional<TeachingAssignment> findByFacultyIdAndSubjectIdAndSectionIdAndAcademicSessionId(
+            Long facultyId, Long subjectId, Long sectionId, Long academicSessionId);
 
     boolean existsByFacultyIdAndSubjectIdAndSectionIdAndAcademicSessionId(
             Long facultyId, Long subjectId, Long sectionId, Long academicSessionId);

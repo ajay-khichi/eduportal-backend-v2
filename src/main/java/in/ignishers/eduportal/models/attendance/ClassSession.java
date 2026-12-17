@@ -1,6 +1,7 @@
 package in.ignishers.eduportal.models.attendance;
 
 import in.ignishers.eduportal.enums.ClassStatus;
+import in.ignishers.eduportal.enums.SessionType;
 import in.ignishers.eduportal.models.BaseEntity;
 import in.ignishers.eduportal.models.people.TeachingAssignment;
 import jakarta.persistence.*;
@@ -35,4 +36,8 @@ public class ClassSession extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private ClassStatus status = ClassStatus.SCHEDULED;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "session_type", length = 30)
+    private SessionType sessionType = SessionType.TIMETABLE;
 }

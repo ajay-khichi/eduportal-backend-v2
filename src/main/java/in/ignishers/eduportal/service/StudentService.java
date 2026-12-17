@@ -6,12 +6,16 @@ import in.ignishers.eduportal.enums.UserRole;
 import in.ignishers.eduportal.exception.custom.EmailAlreadyExistsException;
 import in.ignishers.eduportal.exception.custom.ResourceNotFoundException;
 import in.ignishers.eduportal.models.auth.User;
+import in.ignishers.eduportal.models.curriculum.Section;
 import in.ignishers.eduportal.models.institutional.College;
 import in.ignishers.eduportal.models.institutional.Department;
+import in.ignishers.eduportal.models.people.Enrollment;
 import in.ignishers.eduportal.models.people.Student;
 import in.ignishers.eduportal.repos.auth.UserRepository;
+import in.ignishers.eduportal.repos.curriculum.SectionRepository;
 import in.ignishers.eduportal.repos.institutional.CollegeRepository;
 import in.ignishers.eduportal.repos.institutional.DepartmentRepository;
+import in.ignishers.eduportal.repos.people.EnrollmentRepository;
 import in.ignishers.eduportal.repos.people.StudentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,6 +32,8 @@ public class StudentService {
     private final UserRepository userRepo;
     private final CollegeRepository collegeRepo;
     private final DepartmentRepository departmentRepo;
+    private final SectionRepository sectionRepo;
+    private final EnrollmentRepository enrollmentRepo;
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
@@ -72,6 +78,23 @@ public class StudentService {
         student.setAdmissionYear(request.admissionYear());
 
         student = studentRepo.save(student);
+
+        // 3. Optional immediate section enrollment in one step
+        if (request.sectionId() != null) {
+            Section section = sectionRepo.findByIdAndDeletedFalse(request.sectionId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Section not found with id: " + request.sectionId()));
+            Long sectionCollegeId = section.getDepartmentProgram().getDepartment().getCollege().getId();
+            if (!sectionCollegeId.equals(collegeId)) {
+                throw new IllegalArgumentException("Section does not belong to this college");
+            }
+            if (!enrollmentRepo.existsByStudentIdAndSectionId(student.getId(), section.getId())) {
+                Enrollment enrollment = new Enrollment();
+                enrollment.setStudent(student);
+                enrollment.setSection(section);
+                enrollmentRepo.save(enrollment);
+            }
+        }
+
         return toResponse(student);
     }
 

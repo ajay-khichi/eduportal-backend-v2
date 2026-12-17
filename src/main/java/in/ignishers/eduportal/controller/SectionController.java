@@ -2,12 +2,14 @@ package in.ignishers.eduportal.controller;
 
 import in.ignishers.eduportal.dto.curriculum.SectionRequest;
 import in.ignishers.eduportal.dto.curriculum.SectionResponse;
+import in.ignishers.eduportal.security.UserPrincipal;
 import in.ignishers.eduportal.service.SectionService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -48,6 +50,22 @@ public class SectionController {
             @RequestParam Integer semester
     ) {
         return ResponseEntity.ok(sectionService.getSections(departmentProgramId, academicSessionId, semester));
+    }
+
+    @GetMapping("/faculty/me/coordinated-sections")
+    @PreAuthorize("hasRole('FACULTY')")
+    public ResponseEntity<List<SectionResponse>> getMyCoordinatedSections(
+            @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        return ResponseEntity.ok(sectionService.getCoordinatedSectionsByUserId(principal.getId()));
+    }
+
+    @GetMapping("/faculty/{facultyId}/coordinated-sections")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'COLLEGE_ADMIN', 'FACULTY')")
+    public ResponseEntity<List<SectionResponse>> getCoordinatedSectionsByFaculty(
+            @PathVariable Long facultyId
+    ) {
+        return ResponseEntity.ok(sectionService.getCoordinatedSectionsByFacultyId(facultyId));
     }
 
     @PutMapping("/sections/{id}")

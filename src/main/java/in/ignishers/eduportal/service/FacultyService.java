@@ -73,6 +73,12 @@ public class FacultyService {
         faculty.setRole(request.role() != null ? request.role() : FacultyRole.TEACHER);
 
         faculty = facultyRepo.save(faculty);
+
+        if (faculty.getRole() == FacultyRole.HOD) {
+            dept.setHeadOfDepartment(faculty);
+            deptRepo.save(dept);
+        }
+
         return toResponse(faculty);
     }
 
@@ -131,6 +137,11 @@ public class FacultyService {
         faculty.setDesignation(request.designation() != null ? request.designation().trim() : null);
         if (request.role() != null) {
             faculty.setRole(request.role());
+        }
+
+        if (faculty.getRole() == FacultyRole.HOD) {
+            department.setHeadOfDepartment(faculty);
+            deptRepo.save(department);
         }
 
         return toResponse(faculty);

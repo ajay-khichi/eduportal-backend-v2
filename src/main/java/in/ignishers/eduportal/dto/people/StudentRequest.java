@@ -34,5 +34,7 @@ public record StudentRequest(
 
         @NotNull(message = "Admission year is required")
         @Min(value = 2000, message = "Admission year must be valid")
-        Integer admissionYear
+        Integer admissionYear,
+
+        Long sectionId
 ) {}

@@ -1,6 +1,7 @@
 package in.ignishers.eduportal.models.curriculum;
 
 import in.ignishers.eduportal.models.people.Enrollment;
+import in.ignishers.eduportal.models.people.Faculty;
 import in.ignishers.eduportal.models.SoftDeletableEntity;
 import in.ignishers.eduportal.models.institutional.DepartmentProgram;
 import jakarta.persistence.*;
@@ -29,6 +30,10 @@ public class Section extends SoftDeletableEntity {
 
     @Column(nullable = false, length = 20)
     private String name;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "coordinator_faculty_id")
+    private Faculty coordinator;
 
     @OneToMany(mappedBy = "section")
     private List<Enrollment> enrollments = new ArrayList<>();

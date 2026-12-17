@@ -12,6 +12,8 @@ public interface SectionRepository extends JpaRepository<Section, Long> {
 
     List<Section> findAllByAcademicSessionIdAndDeletedFalse(Long academicSessionId);
 
+    List<Section> findAllByCoordinatorIdAndDeletedFalse(Long coordinatorId);
+
     List<Section> findAllByDepartmentProgramIdAndAcademicSessionIdAndSemesterAndDeletedFalse(
             Long departmentProgramId, Long academicSessionId, Integer semester);
 

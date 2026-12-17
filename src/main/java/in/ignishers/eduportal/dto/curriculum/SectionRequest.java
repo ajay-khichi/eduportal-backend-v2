@@ -20,5 +20,7 @@ public record SectionRequest(
 
         @NotBlank(message = "Section name is required (e.g. A, B, Batch-1)")
         @Size(max = 20, message = "Section name cannot exceed 20 characters")
-        String name
+        String name,
+
+        Long coordinatorFacultyId
 ) {}
